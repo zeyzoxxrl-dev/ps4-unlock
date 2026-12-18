@@ -1,40 +1,379 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PS4 UNLOCK - informations et ressources communautaires.">
-  <title>PS4 UNLOCK</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="PS4 UNLOCK : actualités, informations et guides généraux sur le homebrew PlayStation 4.">
+  <title>PS4 UNLOCK | Accueil</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #090909;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111;
+      border-bottom: 1px solid #292929;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #ff3030;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #ff3030;
+    }
+
+    .hero {
+      min-height: 480px;
+      padding: 90px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, #351010 0%, #151010 35%, #090909 75%);
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 75px);
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #ff3030;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #c5c5c5;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 25px;
+      background: #e52626;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #ff4545;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 65px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 35px;
+    }
+
+    .section-title span {
+      color: #ff3030;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 12px;
+      padding: 25px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: #e52626;
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: #ff4545;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    .about {
+      background: #111;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 750px;
+      margin: auto;
+      color: #bbb;
+    }
+
+    .notice {
+      max-width: 800px;
+      margin: 25px auto 0;
+      padding: 18px;
+      background: #211515;
+      border-left: 4px solid #e52626;
+      border-radius: 5px;
+      color: #ddd;
+      text-align: left;
+    }
+
+    .faq-item {
+      max-width: 800px;
+      margin: 12px auto;
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      color: white;
+      border: 0;
+      padding: 18px;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 18px;
+      color: #bbb;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    footer {
+      background: #050505;
+      border-top: 1px solid #292929;
+      padding: 30px 15px;
+      text-align: center;
+      color: #888;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: #ff3030;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: 400px;
+      }
+
+      section {
+        padding: 50px 6%;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="top">
-    <a class="brand" href="#">PS4 <span>UNLOCK</span></a>
-    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">☰</button>
-    <nav id="nav">
-      <a href="#accueil">Accueil</a><a href="#infos">Informations</a><a href="#faq">FAQ</a>
+
+  <header>
+    <div class="logo">PS4 UNLOCK</div>
+
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#infos">Informations</a>
+      <a href="#apropos">À propos</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </header>
+
   <main>
     <section class="hero" id="accueil">
-      <p class="eyebrow">ESPACE COMMUNAUTAIRE</p>
       <h1>PS4 <span>UNLOCK</span></h1>
-      <p>Un site d’information consacré à l’univers homebrew PlayStation 4.</p>
-      <a class="cta" href="#infos">Découvrir</a>
+
+      <p>
+        Ton espace d'information consacré à l'univers
+        PlayStation 4, au homebrew et à la personnalisation.
+      </p>
+
+      <a href="#infos" class="button">Découvrir le site</a>
     </section>
-    <section id="infos" class="panel">
-      <h2>Informations</h2>
-      <p>La compatibilité des logiciels homebrew dépend de la version du système et des projets concernés. Vérifie toujours les informations et avertissements publiés par leurs développeurs.</p>
-      <p>Ce site est indépendant et n’est pas affilié à Sony Interactive Entertainment.</p>
-      <a href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener">Consulter le projet GoldHEN sur GitHub</a>
+
+    <section id="infos">
+      <h2 class="section-title">
+        INFORMATIONS <span>PS4</span>
+      </h2>
+
+      <div class="cards">
+
+        <article class="card">
+          <h3>Homebrew</h3>
+          <p>
+            Découvre ce que signifie le homebrew et comment
+            fonctionne l'univers des applications développées
+            par la communauté.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>GoldHEN</h3>
+          <p>
+            Présentation générale de GoldHEN, un projet
+            communautaire connu dans l'univers homebrew PS4.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Personnalisation</h3>
+          <p>
+            Découvre les possibilités de personnalisation
+            et les créations de la communauté PlayStation.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Actualités</h3>
+          <p>
+            Un espace pour suivre les nouveautés et les
+            informations générales autour de la PS4.
+          </p>
+        </article>
+
+      </div>
     </section>
-    <section id="faq" class="panel">
-      <h2>FAQ</h2>
-      <details><summary>Ce site installe-t-il un logiciel sur ma console ?</summary><p>Non. Il présente uniquement des informations et des liens vers des sources publiques.</p></details>
-      <details><summary>Les versions système sont-elles toutes compatibles ?</summary><p>Non. Consulte les notes officielles des projets pour connaître leur compatibilité.</p></details>
+
+    <section class="about" id="apropos">
+      <h2 class="section-title">
+        À PROPOS DE <span>PS4 UNLOCK</span>
+      </h2>
+
+      <p>
+        PS4 UNLOCK est un site indépendant créé pour partager
+        des informations générales sur l'univers PlayStation 4,
+        le homebrew et les projets communautaires.
+      </p>
+
+      <div class="notice">
+        <strong>Information importante :</strong>
+        ce site est indépendant et n'est pas affilié à Sony.
+        Les informations sont fournies à titre éducatif.
+        Respecte les règles applicables et les conditions
+        d'utilisation de ta console.
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">
+        QUESTIONS <span>FRÉQUENTES</span>
+      </h2>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Qu'est-ce que le homebrew ?
+        </button>
+        <div class="faq-answer">
+          Le homebrew désigne des logiciels créés par
+          des développeurs indépendants pour une plateforme.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Qu'est-ce que GoldHEN ?
+        </button>
+        <div class="faq-answer">
+          GoldHEN est un projet communautaire associé
+          à l'environnement homebrew de la PlayStation 4.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Le site appartient-il à Sony ?
+        </button>
+        <div class="faq-answer">
+          Non. PS4 UNLOCK est un projet indépendant
+          et n'est pas affilié à Sony Interactive Entertainment.
+        </div>
+      </div>
     </section>
   </main>
-  <footer>PS4 UNLOCK · Site indépendant à but informatif.</footer>
+
+  <footer>
+    <p><strong>PS4 UNLOCK</strong> — Projet indépendant</p>
+    <p>© 2026 PS4 UNLOCK. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.parentElement;
+        item.classList.toggle("active");
+      });
+    });
+  </script>
+
 </body>
 </html>
